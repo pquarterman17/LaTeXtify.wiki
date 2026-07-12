@@ -54,7 +54,9 @@ set it to the figure the file should replace.
   - *Download project as .zip* — package the whole LaTeX project.
   - *Equation-audit PDF* — a side-by-side Word-vs-LaTeX equation check.
 
-Click **Convert**. Progress shows in the status line.
+Click **Preview**. Progress shows in the status line. Preview converts and
+compiles so you can check the result — it does **not** write anything to a
+destination folder yet.
 
 ### 3. Review the results
 
@@ -66,13 +68,16 @@ Click **Convert**. Progress shows in the status line.
 
 ### 4. (Optional) Export to a folder
 
-The **Export** panel copies outputs straight to a folder of your choice
-instead of leaving them in the temp working directory:
+Once a preview looks good, the **Export** panel copies that result straight to
+a folder of your choice — separately, so nothing is written to disk until you
+ask for it:
 
 1. Click **Browse…** to open a native folder picker (or type a path).
 2. Tick which artifacts to copy: the **LaTeX project folder**, **main PDF**,
    **combined PDF**, **equation-audit PDF**, and/or the project **`.zip`**.
-3. Convert — the status line confirms what was written where.
+3. Click **Export** — the status line confirms what was written where. (Export
+   is only enabled after a successful preview; changing any input disables it
+   until you preview again, so you never export a stale result.)
 
 If you request an artifact you didn't produce (e.g. the combined PDF without
 ticking *Combine supplement*), the export still runs and notes the missing
