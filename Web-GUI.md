@@ -7,8 +7,8 @@ your browser.
 ## Starting it
 
 ```bash
-uv sync --extra gui      # once, if you haven't installed the gui extra
-uv run latextify gui
+pip install "latextify[gui]"   # once, if you haven't installed the gui extra
+latextify gui
 ```
 
 This starts a small local server and opens a browser tab. Options:

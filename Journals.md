@@ -21,7 +21,7 @@ publisher name.
 | `iopart` | IOP Publishing | numeric | vendored (LPPL) |
 | `wiley` | Wiley (New Journal Design) | numeric, author-year | user-supplied¹ |
 
-Run `uv run latextify journals` for the live list and each template's citation
+Run `latextify journals` for the live list and each template's citation
 modes.
 
 ## APS and AIP variants
@@ -39,7 +39,7 @@ Some journals support both **numeric** (`[1]`) and **author-year**
 (`(Smith, 2020)`) citation styles. Override with `--citation-style`:
 
 ```bash
-uv run latextify convert paper.docx -j elsarticle --citation-style authoryear
+latextify convert paper.docx -j elsarticle --citation-style authoryear
 ```
 
 Passing a mode a journal doesn't support is a clear error (e.g. `ieeetran` is

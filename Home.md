@@ -8,7 +8,8 @@ formatting, and a compiled PDF — **no TeX installation required** (the
 managed for you).
 
 ```bash
-uv run latextify convert paper.docx --journal revtex4-2 --pdf
+pip install latextify
+latextify convert paper.docx --journal revtex4-2 --pdf
 ```
 
 This wiki is the how-to-use guide. For architecture and contributing, see
@@ -24,16 +25,15 @@ in the repo.
 
 ## 60-second quick start
 
-1. **Install** (from source, using [uv](https://docs.astral.sh/uv/)):
+1. **Install** from [PyPI](https://pypi.org/project/latextify/) (the `gui`
+   extra adds the browser front end):
    ```bash
-   git clone https://github.com/pquarterman17/LaTeXtify
-   cd LaTeXtify
-   uv sync --extra gui
+   pip install "latextify[gui]"
    ```
 2. **Convert**, either way:
    ```bash
-   uv run latextify gui                                   # browser GUI, or...
-   uv run latextify convert paper.docx -j revtex4-2 --pdf # ...one command
+   latextify gui                                   # browser GUI, or...
+   latextify convert paper.docx -j revtex4-2 --pdf # ...one command
    ```
 3. **Read `report.md`** in the output folder. It lists everything the
    converter was unsure about — citations to verify, unsupported constructs,

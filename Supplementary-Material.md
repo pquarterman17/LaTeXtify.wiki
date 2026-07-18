@@ -7,7 +7,7 @@ S-numbered figures, tables, equations, and sections.
 ## Basic supplement
 
 ```bash
-uv run latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf
+latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf
 ```
 
 This writes `supplement.tex` alongside `main.tex`. The supplement:
@@ -27,7 +27,7 @@ To staple the main text and the supplement into a single `combined.pdf`
 (the separate PDFs are still written):
 
 ```bash
-uv run latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --combine-supplement
+latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --combine-supplement
 ```
 
 `--combine-supplement` requires both `--supplement` and `--pdf`.
@@ -40,7 +40,7 @@ Render the supplement as a simplified one-column `article` instead of the
 journal's (often two-column) class:
 
 ```bash
-uv run latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --supplement-onecolumn
+latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --supplement-onecolumn
 ```
 
 This uses `\documentclass[11pt]{article}` for the supplement only — the main

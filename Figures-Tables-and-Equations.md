@@ -57,7 +57,7 @@ Word equation-editor math (OMML) is converted to LaTeX. For equation-heavy
 papers, verify the conversions with the audit command:
 
 ```bash
-uv run latextify equations paper.docx --pdf
+latextify equations paper.docx --pdf
 ```
 
 This writes `equations_audit.md` (and, with `--pdf`, a numbered `audit.pdf`)

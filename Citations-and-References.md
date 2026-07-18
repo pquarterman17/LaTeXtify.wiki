@@ -30,7 +30,7 @@ authoritative and fully offline — and only falls back to Crossref for entries
 the library doesn't cover:
 
 ```bash
-uv run latextify convert paper.docx -j revtex4-2 --references library.bib --pdf
+latextify convert paper.docx -j revtex4-2 --references library.bib --pdf
 ```
 
 In the [[Web GUI]], just drop the `.bib` in with the other files and give it
@@ -43,7 +43,7 @@ callers to identify themselves (their "polite pool", which is faster and more
 reliable). Provide a contact email:
 
 ```bash
-uv run latextify convert paper.docx -j revtex4-2 --crossref-mailto you@example.org
+latextify convert paper.docx -j revtex4-2 --crossref-mailto you@example.org
 ```
 
 It is optional but **recommended** whenever the document has no field codes.

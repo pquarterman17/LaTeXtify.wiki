@@ -1,6 +1,6 @@
 # CLI Reference
 
-Run any command with `uv run latextify <command>`. Every command supports
+Run any command with `latextify <command>`. Every command supports
 `--help`.
 
 ```
@@ -17,7 +17,7 @@ make-kit    Build a self-contained offline install kit for an air-gapped machine
 ## `convert`
 
 ```bash
-uv run latextify convert DOCX_PATH --journal <id> [options]
+latextify convert DOCX_PATH --journal <id> [options]
 ```
 
 Convert `DOCX_PATH` into a LaTeX project under `output/<journal>/`.
@@ -39,16 +39,16 @@ Convert `DOCX_PATH` into a LaTeX project under `output/<journal>/`.
 
 ```bash
 # Convert + compile
-uv run latextify convert paper.docx -j revtex4-2 --pdf
+latextify convert paper.docx -j revtex4-2 --pdf
 
 # Author-year citations (where supported)
-uv run latextify convert paper.docx -j elsarticle --citation-style authoryear
+latextify convert paper.docx -j elsarticle --citation-style authoryear
 
 # Main + supplement, stapled into one PDF
-uv run latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --combine-supplement
+latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --combine-supplement
 
 # Offline citation matching from a reference-manager .bib
-uv run latextify convert paper.docx -j revtex4-2 --references library.bib --pdf
+latextify convert paper.docx -j revtex4-2 --references library.bib --pdf
 ```
 
 ---
@@ -56,7 +56,7 @@ uv run latextify convert paper.docx -j revtex4-2 --references library.bib --pdf
 ## `batch`
 
 ```bash
-uv run latextify batch FOLDER --journal <id> [options]
+latextify batch FOLDER --journal <id> [options]
 ```
 
 Convert every `.docx` in `FOLDER`, one project per file, continuing past
@@ -72,7 +72,7 @@ failures and printing a summary at the end.
 | `-r`, `--recursive` | Walk subdirectories recursively (non-recursive by default). |
 
 ```bash
-uv run latextify batch drafts/ -j revtex4-2 --pdf
+latextify batch drafts/ -j revtex4-2 --pdf
 ```
 
 ---
@@ -80,7 +80,7 @@ uv run latextify batch drafts/ -j revtex4-2 --pdf
 ## `equations`
 
 ```bash
-uv run latextify equations DOCX_PATH [options]
+latextify equations DOCX_PATH [options]
 ```
 
 Extract every equation and write a numbered Word-vs-LaTeX conversion audit —
@@ -98,7 +98,7 @@ See [[Figures, Tables and Equations|Figures-Tables-and-Equations]].
 ## `journals`
 
 ```bash
-uv run latextify journals
+latextify journals
 ```
 
 List every registered journal template with its available citation modes.
@@ -108,7 +108,7 @@ List every registered journal template with its available citation modes.
 ## `make-kit`
 
 ```bash
-uv run latextify make-kit [options]
+latextify make-kit [options]
 ```
 
 Build a self-contained offline install kit for an air-gapped machine (wheels +

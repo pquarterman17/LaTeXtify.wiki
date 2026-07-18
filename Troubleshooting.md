@@ -18,7 +18,7 @@ packages on demand. This needs internet **once**; later compiles are offline.
 Behind a proxy or on an air-gapped machine, build an offline kit on a connected
 machine instead:
 ```bash
-uv run latextify make-kit --target win-x64 --zip
+latextify make-kit --target win-x64 --zip
 ```
 See [[Installation]].
 
@@ -42,7 +42,7 @@ survive.
 The high-fidelity converter (`cairosvg`) ships native cairo bindings that often
 fail to load on Windows. LaTeXtify automatically falls back to a pure-Python
 `svglib`+`reportlab` path, which is lower fidelity for complex SVGs. For the
-best result install the cairo extra: `uv sync --extra cairo`. See
+best result install the cairo extra: `pip install "latextify[cairo]"`. See
 [[Installation]].
 
 **My high-res figure didn't get used.**
@@ -88,8 +88,8 @@ of truth on subsequent runs, overriding the heuristics.
 ## Web GUI
 
 **`latextify gui` says a dependency is missing.**
-The GUI is an optional extra. Install it with `uv sync --extra gui`, then
-`uv run latextify gui`. See [[Web GUI]].
+The GUI is an optional extra. Install it with `pip install "latextify[gui]"`, then
+`latextify gui`. See [[Web GUI]].
 
 **The "Browse…" folder button does nothing.**
 The native folder dialog runs on the machine hosting the server. On a headless
