@@ -45,7 +45,11 @@ dimensions, and effective print DPI. Use `--json` for scripts. A raster below
 
 The number is the one used for overrides. It comes from document order and may
 not match a mistyped caption, so inventorying first prevents accidental swaps.
-The GUI exposes the same report under **What are my figures?**.
+The GUI exposes the same report under **What are my figures?** and automatically
+builds a figure-width table when a Main file is selected. Set each figure to
+**Automatic**, **1 column**, or **2 columns**. A manual selection wins;
+Automatic uses the wide-figure heuristic only while **Optimize figure
+placement** is enabled.
 
 ### Supplying your own high-res / vector figures
 

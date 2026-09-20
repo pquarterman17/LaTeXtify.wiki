@@ -40,6 +40,11 @@ dropdowns before previewing. Individual replacement figures also need a
 positive, unique figure number; use the **What are my figures?** panel first
 when the manuscript's visual ordering is unclear.
 
+As soon as a Main file is selected, the conversion panel also inventories its
+embedded figures automatically. Each figure gets an **Automatic / 1 column /
+2 columns** selector. Uploaded replacement figures join the same table under
+their assigned number, and a manual choice always overrides automatic sizing.
+
 Each main/supplement row has its own layout controls:
 
 - journal-default, one-column, or two-column main text;
@@ -62,8 +67,19 @@ Each main/supplement row has its own layout controls:
 - **Double-blind anonymize:** replace the author block, remove affiliations,
   and strip acknowledgments from the main document.
 - **Figures at end:** gather figures/tables after the references.
+- **Strip figure metadata:** remove EXIF, GPS, camera, and authoring metadata
+  from exported raster figures without changing pixels (on by default).
+- **Optimize figure placement:** route wide figures without a manual selection
+  to a two-column float (on by default).
 - **Check references online:** validate entries against Crossref. This is on by
   default in the GUI and needs internet access.
+
+For one Word file containing both the manuscript and SI, use **Combined main +
+supplement Word file** and choose single-column throughout, two-column
+throughout, or two-column main + one-column supplement. Each creates one PDF
+with a page break and S-numbering at the recognized supplementary heading.
+Reference checking, metadata stripping, and optimized placement remain
+independent toggles. The offline launcher disables only the online check.
 
 Input-aware controls are disabled when they cannot apply—for example, Combine
 Supplement stays disabled until a supplement is present.

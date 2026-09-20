@@ -55,6 +55,22 @@ The main document has independent `--columns`, `--line-numbers`, and
 
 ## In the Web GUI
 
+### One combined Word file
+
+Upload the merged `.docx` only as **Main text**, then choose a **Combined main
++ supplement Word file** layout:
+
+- **Single-column throughout (closest to Word)**
+- **Main two columns; supplement two columns**
+- **Main two columns; supplement one column**
+
+All three produce one `main.pdf`. A heading named Supplementary Material,
+Supplementary Information, Supplemental Material, or Supporting Information
+starts a new page and resets figures, tables, equations, and sections to S1.
+Do not add a separate Supplement file in this mode.
+
+### Separate main and supplement files
+
 Drop the supplement `.docx` in with the main manuscript and give it the
 **supplement** role, then use the toggles:
 
