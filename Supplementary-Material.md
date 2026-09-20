@@ -32,7 +32,7 @@ latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --combine-s
 
 `--combine-supplement` requires both `--supplement` and `--pdf`.
 
-## One-column simplified supplement
+## Supplement layout controls
 
 Many journals apply looser formatting rules to the SI, so a plain one-column
 layout is common — and easier to read for long method sections and big tables.
@@ -40,12 +40,18 @@ Render the supplement as a simplified one-column `article` instead of the
 journal's (often two-column) class:
 
 ```bash
-latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf --supplement-onecolumn
+latextify convert paper.docx -j revtex4-2 --supplement si.docx --pdf \
+  --supplement-columns one --supplement-line-numbers --supplement-double-spacing
 ```
 
-This uses `\documentclass[11pt]{article}` for the supplement only — the main
-paper still uses the full journal class — while keeping the S-numbering and the
-shared references and figures. `--supplement-onecolumn` requires `--supplement`.
+`--supplement-columns one` uses `\documentclass[11pt]{article}` for the
+supplement only—the main paper still uses the journal class—while retaining
+S-numbering and shared references/figures. `default` keeps the journal layout;
+`two` requests two columns where supported. `--supplement-onecolumn` remains a
+compatibility shortcut. All supplement layout flags require `--supplement`.
+
+The main document has independent `--columns`, `--line-numbers`, and
+`--double-spacing` controls. `--figures-at-end` applies to both documents.
 
 ## In the Web GUI
 
@@ -53,7 +59,10 @@ Drop the supplement `.docx` in with the main manuscript and give it the
 **supplement** role, then use the toggles:
 
 - **Combine supplement into one PDF** → the `--combine-supplement` behavior.
-- **One-column (article) supplement** → the `--supplement-onecolumn` behavior.
+- The supplement file row contains its own column, line-number, and spacing
+  controls.
 
-Preview the main, supplement, and combined PDFs in separate tabs. See the
-[[Web GUI]] page.
+Preview and export the main, supplement, and combined PDFs independently. If
+the supplement fails to compile, the GUI retains a successful main PDF and
+shows the supplement diagnostics rather than reporting the whole run as green.
+See [[Web GUI]].

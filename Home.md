@@ -1,7 +1,7 @@
 # LaTeXtify
 
-Convert scientific manuscripts from Word (`.docx`) into **journal-ready LaTeX
-projects and PDFs**. Pick a journal, point at a manuscript, and get a
+Convert scientific manuscripts (`.docx`, `.odt`, `.rtf`, or Markdown) into
+**journal-ready LaTeX projects and PDFs**. Pick a journal, point at a manuscript, and get a
 compilable LaTeX project with extracted citations, journal-appropriate
 formatting, and a compiled PDF — **no TeX installation required** (the
 [Tectonic](https://tectonic-typesetting.github.io/) engine is downloaded and
@@ -20,7 +20,7 @@ in the repo.
 
 | | Best for |
 |---|---|
-| **[[Web GUI]]** (`latextify gui`) | Drag-and-drop a whole submission — main + supplement + figures + `.bib` — pick options, preview PDFs, export to a folder. The easiest way to start. |
+| **[[Web GUI]]** (`latextify gui`) | Drag-and-drop a whole submission — main + supplement + figures + reference library — choose submission options, review references, preview PDFs, and export. The easiest way to start. |
 | **[[CLI Reference]]** (`latextify convert`, `batch`, ...) | Scripting, batch conversion, CI, reproducible pipelines. |
 
 ## 60-second quick start
@@ -46,22 +46,30 @@ in the repo.
   Nature, ACS, IOP, Wiley) using each publisher's real document class. See
   [[Journals]].
 - **Citations** — pulls references from Zotero/Mendeley/EndNote/Word field
-  codes, a `.bib` library, or hand-typed text (reconstructed via Crossref),
+  codes, BibTeX/RIS/CSL-JSON/EndNote XML/`.nbib`, or hand-typed text
+  (reconstructed via Crossref),
   and links in-text `\cite{}`s. See [[Citations and References]].
 - **Figures, tables, equations** — embedded images (or your own high-res
   overrides), Word tables → booktabs, equation-editor math → LaTeX. See
   [[Figures, Tables and Equations|Figures-Tables-and-Equations]].
 - **Supplementary material** — an S-numbered second document sharing the
-  bibliography, optionally combined into one PDF or rendered one-column. See
+  bibliography, optionally combined into one PDF and independently configured
+  for columns, line numbers, and spacing. See
   [[Supplementary Material]].
+- **Submission and privacy tools** — reviewer layouts, anonymized output,
+  metadata inspection/cleaning, lossless figure-metadata stripping, and
+  self-contained HTML or Markdown exports. See
+  [[Privacy and Alternate Exports|Privacy-and-Alternate-Exports]].
 
 ## Design principles
 
 - **Re-run safe.** `main.tex` is written once and never overwritten — your
   manual LaTeX polish survives re-conversion (regenerated content lives in
   `generated/`).
-- **Local and private.** The GUI binds to `127.0.0.1` only; your manuscripts
-  never leave your machine.
+- **Local and private.** The installed GUI binds to `127.0.0.1`; conversion
+  stays on your machine. Preview sessions use temporary local storage and are
+  automatically expired and cleaned. Optional Crossref checks send citation
+  queries, not manuscript files.
 - **Honest reporting.** Every run writes `report.md` with a "verify me" punch
   list instead of pretending the output is final.
 

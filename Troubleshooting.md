@@ -13,7 +13,8 @@ diagnostics. Start there.
 ## Compilation / Tectonic
 
 **The first `--pdf` run downloads things / needs network.**
-Tectonic is fetched and cached on first use, and it may pull LaTeX support
+The pinned Tectonic release is fetched, SHA-256 verified, and cached on first
+use, and it may pull LaTeX support
 packages on demand. This needs internet **once**; later compiles are offline.
 Behind a proxy or on an air-gapped machine, build an offline kit on a connected
 machine instead:
@@ -48,9 +49,18 @@ best result install the cairo extra: `pip install "latextify[cairo]"`. See
 **My high-res figure didn't get used.**
 Overrides *replace* an embedded image by figure number. Make sure the file is
 named `figN.<ext>` in a `figures/` folder beside the docx (or mapped in
-`figures.yaml`), and that the figure actually exists in the manuscript — an
-override has nothing to attach to if figure N isn't in the docx. See
+`figures.yaml`), and verify the document-order number with `latextify figures`.
+You can also pass `--figures-dir`, an explicit `--figure N=PATH`, or a
+multi-page `--figures-pdf`. A numbered orphan caption can accept a supplied
+missing figure; without either an embedded image or a recognized caption there
+is no insertion point. See
 [[Figures, Tables and Equations|Figures-Tables-and-Equations]].
+
+**An EMF/WMF figure was skipped.**
+These Windows metafiles need either LibreOffice or Inkscape on `PATH` for
+conversion to PDF. Neither is a required dependency. Export directly to PDF or
+SVG, or install one of those applications; the warning names the attempted
+figure.
 
 ---
 
@@ -95,6 +105,35 @@ The GUI is an optional extra. Install it with `pip install "latextify[gui]"`, th
 The native folder dialog runs on the machine hosting the server. On a headless
 host (no desktop environment) there's no dialog to show — type the destination
 path into the field instead.
+
+**The GUI exited when I closed its browser tab.**
+That is the default lifecycle: when the last GUI tab closes, the local server
+shuts down and removes its app-owned temporary preview directory. Start it with
+`latextify gui --keep-alive` if you want it to stay running until Ctrl+C.
+
+**A preview disappeared or an export token expired.**
+Preview sessions expire about one hour after last use and are bounded to avoid
+retaining manuscripts indefinitely. Preview again to create fresh artifacts.
+
+---
+
+## Privacy and alternate exports
+
+**`clean` warns that something cannot be removed safely.**
+Do not treat the file as clean merely because a copy was written. Some content
+requires format-aware manual work: text under a PDF redaction rectangle,
+legacy Office fast-save fragments, or spreadsheet hidden state used by
+formulas. Follow the warning and verify with `latextify inspect` afterward.
+
+**A legacy `.doc`, `.ppt`, or `.xls` cannot be cleaned.**
+Install the `legacy` extra to inspect it, then save it as `.docx`, `.pptx`, or
+`.xlsx` in Office/LibreOffice and clean the modern copy. See
+[[Privacy and Alternate Exports|Privacy-and-Alternate-Exports]].
+
+**Markdown export created another folder.**
+Expected: Markdown cannot embed binary figures portably, so it writes a sibling
+asset directory. HTML export is the single-file option; its figures are
+embedded as data URIs.
 
 ---
 

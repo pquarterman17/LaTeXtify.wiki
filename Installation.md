@@ -25,6 +25,7 @@ LaTeXtify keeps the base install light. Add extras as needed:
 ```bash
 pip install "latextify[gui]"      # the drag-and-drop Web GUI (latextify gui)
 pip install "latextify[cairo]"    # higher-fidelity SVG->PDF via cairosvg
+pip install "latextify[legacy]"   # inspect metadata in old .doc/.ppt/.xls files
 ```
 
 - **`gui`** — pulls in FastAPI + Uvicorn so `latextify gui` works. Without it,
@@ -34,6 +35,9 @@ pip install "latextify[cairo]"    # higher-fidelity SVG->PDF via cairosvg
   it is optional: LaTeXtify automatically falls back to a pure-Python
   `svglib`+`reportlab` path when cairo is unavailable. You only need this extra
   if you have SVG figures and want the highest fidelity.
+- **`legacy`** — enables read-only metadata inspection of pre-2007 OLE Office
+  files (`.doc`, `.ppt`, `.xls`). Those formats cannot be safely cleaned;
+  save them in a modern Office format first.
 
 ## Install from source (development)
 
@@ -52,10 +56,11 @@ pip install, so they use a bare `latextify ...`.
 
 ## First `--pdf` run
 
-The first time you compile a PDF, Tectonic is fetched and cached (and it may
-download LaTeX support packages on demand). This needs network access once;
-subsequent compiles are offline. See [[Troubleshooting]] if the download
-fails behind a proxy or on an air-gapped machine.
+The first time you compile a PDF, a pinned Tectonic release is fetched,
+SHA-256 verified, and cached. Tectonic may also download LaTeX support packages
+on demand; a previously cached workload can then compile offline, while a new
+journal/package may need the network again. See [[Troubleshooting]] if the
+download fails behind a proxy or on an air-gapped machine.
 
 ## Air-gapped / offline machines
 

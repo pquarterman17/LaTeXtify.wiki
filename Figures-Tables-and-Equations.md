@@ -13,6 +13,13 @@ folder. Every figure is bounded to the text width so nothing overflows the
 page, and landscape/composite figures (wide aspect ratio) are routed to a
 column-spanning `figure*` float.
 
+Word stores the full original pixels even when an author crops an image in the
+document. LaTeXtify applies Word's crop before the image enters `figures/`, so
+hidden regions do not leak into the project or PDF. It also strips EXIF/GPS,
+camera/lens serials, photographer names, and embedded thumbnails by default
+without changing pixels or the ICC colour profile. Use
+`--keep-figure-metadata` only when that metadata is intentionally required.
+
 Format handling is automatic:
 
 - **TIFF** → converted to PNG (TeX can't `\includegraphics` a TIFF).
@@ -20,21 +27,54 @@ Format handling is automatic:
   installed, otherwise a pure-Python `svglib` fallback). See [[Installation]].
 - **Transparent (RGBA) rasters** → flattened onto white so the PDF doesn't show
   a halo around transparent pixels.
+- **EPS** → converted through Ghostscript when available; otherwise skipped
+  with an actionable warning.
+- **EMF/WMF** → converted through a detected LibreOffice or Inkscape executable;
+  neither is installed or bundled automatically.
+
+### Inventory figures before converting
+
+```bash
+latextify figures paper.docx
+```
+
+This read-only command lists each document-order number, caption, source,
+actual content kind (`vector`, `raster`, or raster image wrapped in a PDF),
+dimensions, and effective print DPI. Use `--json` for scripts. A raster below
+300 DPI is marked `LOW`.
+
+The number is the one used for overrides. It comes from document order and may
+not match a mistyped caption, so inventorying first prevents accidental swaps.
+The GUI exposes the same report under **What are my figures?**.
 
 ### Supplying your own high-res / vector figures
 
 Publishers usually want vector or high-resolution figures, not whatever was
-pasted into Word. Two ways to override:
+pasted into Word. Sources are resolved from least to most specific:
 
 1. **Folder convention** — drop a file named `figN.<ext>` into a `figures/`
    folder beside the `.docx`. `figures/fig1.pdf` replaces figure 1, and so on.
    In the [[Web GUI]], add the figure file and set its **figure number**.
 2. **`figures.yaml` manifest** — an explicit map of figure number → file, for
    when the naming convention isn't enough.
+3. **`--figures-dir DIR`** — use a convention-named folder anywhere on disk.
+4. **`--figures-pdf FILE`** — page N of a multipage PDF replaces figure N.
+5. **`--figure N=PATH`** — explicit, repeatable, and highest precedence.
 
-An override *replaces* the embedded image for that figure number. (A figure
-that has no embedded image in the docx has nothing to attach an override to —
-the figure must exist in the manuscript first.)
+```bash
+latextify convert paper.docx -j revtex4-2 \
+  --figures-dir ~/plots --figure 3=~/final/spectra.pdf --vector-figures
+```
+
+An override replaces the embedded image for that number. If the manuscript has
+a numbered caption but no pasted image, supplying that figure repairs the gap
+and prevents every later image/caption pairing from shifting. `--vector-figures`
+reports every output figure that remains raster, its print DPI, and the exact
+`figures/fig<N>.pdf` replacement name.
+
+Use `--exclude-figures` for a text-only project; it removes both images and
+captions and applies to the supplement as well. Use `--figures-at-end` to keep
+figures but gather them after the references.
 
 ## Tables
 
