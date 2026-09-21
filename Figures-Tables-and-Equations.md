@@ -30,7 +30,8 @@ Format handling is automatic:
 - **EPS** → converted through Ghostscript when available; otherwise skipped
   with an actionable warning.
 - **EMF/WMF** → converted through a detected LibreOffice or Inkscape executable;
-  neither is installed or bundled automatically.
+  when neither is available on Windows, LaTeXtify uses a built-in 600-DPI
+  raster fallback and reports that vector quality was not retained.
 
 ### Inventory figures before converting
 
@@ -50,6 +51,13 @@ builds a figure-width table when a Main file is selected. Set each figure to
 **Automatic**, **1 column**, or **2 columns**. A manual selection wins;
 Automatic uses the wide-figure heuristic only while **Optimize figure
 placement** is enabled.
+
+The command-line equivalent is repeatable:
+
+```bash
+latextify convert paper.docx -j revtex4-2 \
+  --figure-column 1=one --figure-column 2=two --pdf
+```
 
 ### Supplying your own high-res / vector figures
 

@@ -11,6 +11,10 @@ pip install "latextify[gui]"
 latextify gui
 ```
 
+On an offline Windows computer, the no-install release starts the same GUI by
+double-clicking `LaTeXtify.exe`; the editable offline repository uses
+`startup.bat`. See [[Installation]].
+
 | Flag | Meaning |
 |---|---|
 | `--port N` | Local port (default `8501`). |
@@ -122,6 +126,9 @@ destination path instead.
 
 The lower panels work independently of journal conversion:
 
+- **System check:** verify the local Pandoc, Tectonic, TeX cache, PDF compile,
+  writable storage, and EMF/WMF conversion path, then save a content-free text
+  report for troubleshooting or IT.
 - **Check & clean a file:** inspect metadata/hidden content or download a
   sanitized copy of a Word, PowerPoint, Excel, PDF, or image file. Legacy
   `.doc`/`.ppt`/`.xls` files can be inspected with the `legacy` extra but not

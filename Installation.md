@@ -64,8 +64,24 @@ download fails behind a proxy or on an air-gapped machine.
 
 ## Air-gapped / offline machines
 
-For a machine with no internet, build a self-contained install kit on a
-connected machine and copy it over:
+For a Windows machine with no internet, download one of these release assets
+on a connected computer and transfer it as a ZIP:
+
+- **`LaTeXtify-Windows-Portable.zip`** — recommended for normal use. Extract
+  it and run `LaTeXtify.exe`; Python, Pandoc, Tectonic, the warmed TeX cache,
+  GUI, and a synthetic combined Word/EMF test document are included.
+- **`LaTeXtify-Windows-Offline-Repo.zip`** — the full editable repository,
+  including a portable Python runtime, offline dependencies, tests, and the
+  same browser GUI. Extract it and run `startup.bat`.
+
+Neither Windows package uses `uv`, pip, GitHub, or another network service on
+the target machine. Run `Verify-LaTeXtify.bat` after extraction if endpoint
+security may have quarantined a file. It checks the package's internal file
+manifest; verify the ZIP itself against `SHA256SUMS.txt` from the release before
+transferring it when download authenticity matters.
+
+To build a conventional self-contained install kit yourself on a connected
+machine:
 
 ```bash
 latextify make-kit --target win-x64 --zip
@@ -83,3 +99,7 @@ locked-down machine blocks the bundled pandoc/Tectonic binaries.
 latextify journals          # should list the registered journal templates
 latextify --help            # top-level command overview
 ```
+
+In the GUI, use **System check** to exercise Pandoc, Tectonic, the TeX cache,
+PDF compilation, writable storage, and EMF/WMF conversion. Its downloadable
+report contains runtime status, not manuscript content.

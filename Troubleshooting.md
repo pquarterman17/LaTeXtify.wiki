@@ -56,11 +56,11 @@ missing figure; without either an embedded image or a recognized caption there
 is no insertion point. See
 [[Figures, Tables and Equations|Figures-Tables-and-Equations]].
 
-**An EMF/WMF figure was skipped.**
-These Windows metafiles need either LibreOffice or Inkscape on `PATH` for
-conversion to PDF. Neither is a required dependency. Export directly to PDF or
-SVG, or install one of those applications; the warning names the attempted
-figure.
+**An EMF/WMF figure was rasterized.**
+On Windows, LaTeXtify has a built-in 600-DPI fallback, so an embedded metafile
+can still be included when LibreOffice and Inkscape are unavailable. Install
+either converter (or supply PDF/SVG) when vector quality is required. On other
+platforms, EMF/WMF still requires LibreOffice or Inkscape.
 
 ---
 
@@ -96,6 +96,13 @@ of truth on subsequent runs, overriding the heuristics.
 ---
 
 ## Web GUI
+
+**The offline app will not start or PDF creation fails.**
+Run `Verify-LaTeXtify.bat` in the extracted release folder first, then open the
+GUI and run **System check**. The verifier catches missing/quarantined files;
+the system report distinguishes Pandoc, Tectonic/cache, writable-folder, PDF,
+and EMF/WMF failures without including manuscript content. Attach that report
+when asking IT or filing an issue.
 
 **`latextify gui` says a dependency is missing.**
 The GUI is an optional extra. Install it with `pip install "latextify[gui]"`, then

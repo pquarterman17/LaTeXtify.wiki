@@ -53,6 +53,22 @@ compatibility shortcut. All supplement layout flags require `--supplement`.
 The main document has independent `--columns`, `--line-numbers`, and
 `--double-spacing` controls. `--figures-at-end` applies to both documents.
 
+## One combined Word file from the command line
+
+If a Supplementary Material/Information heading divides the main text and SI
+inside one `.docx`, emit one PDF with a page break and S-numbering:
+
+```bash
+latextify convert merged.docx -j revtex4-2 --pdf --inline-supplement \
+  --columns two --inline-supplement-columns one \
+  --figure-column 1=one --figure-column 2=two
+```
+
+Use `--inline-supplement-columns same` to keep the main layout after the page
+break. Repeat `--figure-column N=one|two` for manual figure widths. Inline
+supplements cannot be combined with `--figures-at-end` because delayed floats
+could cross the S-numbering boundary.
+
 ## In the Web GUI
 
 ### One combined Word file
